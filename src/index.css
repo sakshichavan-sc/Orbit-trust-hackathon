@@ -1,0 +1,186 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 
+  ORBIT-DID Design System
+  =======================
+  A space-themed design system for decentralized satellite identity.
+  Colors are inspired by the logo: cyan, teal, and green gradients on dark background.
+*/
+
+@layer base {
+  :root {
+    /* Core backgrounds - deep space black */
+    --background: 220 20% 4%;
+    --foreground: 180 100% 95%;
+
+    /* Card surfaces - slightly lighter space blue */
+    --card: 220 25% 8%;
+    --card-foreground: 180 100% 95%;
+
+    --popover: 220 25% 10%;
+    --popover-foreground: 180 100% 95%;
+
+    /* Primary - Cyan/Teal from logo */
+    --primary: 175 80% 50%;
+    --primary-foreground: 220 20% 4%;
+
+    /* Secondary - Darker teal */
+    --secondary: 180 40% 15%;
+    --secondary-foreground: 175 80% 70%;
+
+    /* Muted - Subtle space gray */
+    --muted: 220 20% 15%;
+    --muted-foreground: 180 20% 60%;
+
+    /* Accent - Green from logo gradient */
+    --accent: 140 70% 45%;
+    --accent-foreground: 220 20% 4%;
+
+    /* Destructive - Warning red */
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Success - Bright green */
+    --success: 150 80% 45%;
+    --success-foreground: 220 20% 4%;
+
+    /* Warning - Amber */
+    --warning: 40 90% 50%;
+    --warning-foreground: 220 20% 4%;
+
+    /* Borders and inputs */
+    --border: 180 30% 20%;
+    --input: 180 30% 15%;
+    --ring: 175 80% 50%;
+
+    --radius: 0.75rem;
+
+    /* Custom gradients for space effects */
+    --gradient-primary: linear-gradient(135deg, hsl(175, 80%, 50%), hsl(140, 70%, 45%));
+    --gradient-card: linear-gradient(180deg, hsl(220, 25%, 10%), hsl(220, 25%, 6%));
+    --gradient-glow: radial-gradient(ellipse at center, hsl(175 80% 50% / 0.15), transparent 70%);
+    
+    /* Shadows */
+    --shadow-glow: 0 0 30px hsl(175 80% 50% / 0.3);
+    --shadow-card: 0 4px 20px hsl(0 0% 0% / 0.5);
+
+    /* Sidebar - matching space theme */
+    --sidebar-background: 220 25% 6%;
+    --sidebar-foreground: 180 100% 95%;
+    --sidebar-primary: 175 80% 50%;
+    --sidebar-primary-foreground: 220 20% 4%;
+    --sidebar-accent: 180 40% 15%;
+    --sidebar-accent-foreground: 175 80% 70%;
+    --sidebar-border: 180 30% 20%;
+    --sidebar-ring: 175 80% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Orbitron', sans-serif;
+  }
+}
+
+@layer components {
+  /* Glowing border effect for cards */
+  .glow-border {
+    @apply relative;
+    box-shadow: 0 0 20px hsl(175 80% 50% / 0.2);
+  }
+
+  .glow-border::before {
+    content: '';
+    @apply absolute inset-0 rounded-lg;
+    background: linear-gradient(135deg, hsl(175 80% 50% / 0.3), hsl(140 70% 45% / 0.1));
+    z-index: -1;
+    filter: blur(10px);
+  }
+
+  /* Space card styling */
+  .space-card {
+    @apply bg-card border border-border rounded-lg;
+    background: linear-gradient(180deg, hsl(220 25% 10%), hsl(220 25% 6%));
+    box-shadow: 0 4px 20px hsl(0 0% 0% / 0.5);
+  }
+
+  /* Animated stars background */
+  .stars-bg {
+    background-image: 
+      radial-gradient(2px 2px at 20px 30px, hsl(175 80% 70%), transparent),
+      radial-gradient(2px 2px at 40px 70px, hsl(175 80% 60%), transparent),
+      radial-gradient(1px 1px at 90px 40px, hsl(140 70% 60%), transparent),
+      radial-gradient(2px 2px at 130px 80px, hsl(175 80% 70%), transparent),
+      radial-gradient(1px 1px at 160px 120px, hsl(140 70% 50%), transparent);
+    background-repeat: repeat;
+    background-size: 200px 200px;
+    animation: twinkle 4s ease-in-out infinite;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 1; }
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    background: linear-gradient(135deg, hsl(175 80% 50%), hsl(140 70% 45%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Orbit animation for decorative elements */
+  @keyframes orbit {
+    from { transform: rotate(0deg) translateX(100px) rotate(0deg); }
+    to { transform: rotate(360deg) translateX(100px) rotate(-360deg); }
+  }
+
+  .animate-orbit {
+    animation: orbit 20s linear infinite;
+  }
+
+  /* Pulse glow effect */
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px hsl(175 80% 50% / 0.3); }
+    50% { box-shadow: 0 0 40px hsl(175 80% 50% / 0.5); }
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  /* Status indicators */
+  .status-active {
+    @apply bg-success text-success-foreground;
+  }
+
+  .status-inactive {
+    @apply bg-destructive text-destructive-foreground;
+  }
+
+  .status-pending {
+    @apply bg-warning text-warning-foreground;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Orbitron', sans-serif;
+  }
+
+  .font-body {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+}
